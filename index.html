@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MT Locações e Vendas de Veículos</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html {
+      height: 100%;
+    }
+    .currency-input {
+      padding-left: 2rem;
+    }
+    .currency-symbol {
+      transition: opacity 0.2s;
+    }
+    .currency-symbol.hidden-symbol {
+      opacity: 0;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="bg-gray-50"><!-- PÁGINA INICIAL - SITE INSTITUCIONAL -->
+  <div id="pagina-site" class="min-h-full"><!-- Header/Navbar -->
+   <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+       <div class="flex-shrink-0">
+        <h1 id="site-company-name" class="text-xl md:text-2xl font-bold text-indigo-600">MT LOCAÇÕES &amp; VENDAS</h1>
+       </div>
+      </div>
+      <div class="hidden md:block">
+       <div class="flex items-center space-x-4"><a href="#servicos" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Serviços</a> <a href="#sobre" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Sobre</a> <a href="#contato" class="text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contato</a> <button id="btn-login-nav" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-md hover:shadow-lg"> 🔐 Área Admin </button>
+       </div>
+      </div>
+      <div class="md:hidden"><button id="btn-login-mobile" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg text-sm font-semibold"> 🔐 Admin </button>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="hero-gradient pt-24 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center">
+      <div class="float-animation inline-block text-6xl md:text-8xl mb-8">
+       🚗
+      </div>
+      <h2 id="site-hero-title" class="text-3xl md:text-5xl font-extrabold text-white mb-6">MT Locações e Vendas de Veículos</h2>
+      <p id="site-slogan" class="text-xl md:text-2xl text-indigo-100 mb-8 font-light">Sua mobilidade é nossa prioridade</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#servicos" class="bg-white text-indigo-600 px-8 py-4 rounded-xl text-lg font-bold hover:bg-indigo-50 transition-all shadow-xl hover:shadow-2xl"> Conheça Nossos Serviços </a> <a href="#contato" class="bg-indigo-800 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-indigo-900 transition-all shadow-xl hover:shadow-2xl"> Fale Conosco </a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Serviços Section -->
+   <section id="servicos" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Nossos Serviços</h3>
+      <p class="text-lg text-gray-600">Soluções completas para sua necessidade de mobilidade</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8"><!-- Serviço 1 -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+       <div class="text-5xl mb-4">
+        🔄
+       </div>
+       <h4 id="site-service-1" class="text-2xl font-bold text-gray-800 mb-3">Aluguel de carros</h4>
+       <p class="text-gray-600">Veículos modernos e bem conservados para aluguel semanal ou mensal. Condições especiais e atendimento personalizado.</p>
+      </div><!-- Serviço 2 -->
+      <div class="bg-gradient-to-br from-purple-50 to-pink-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+       <div class="text-5xl mb-4">
+        💰
+       </div>
+       <h4 id="site-service-2" class="text-2xl font-bold text-gray-800 mb-3">Venda de veículos</h4>
+       <p class="text-gray-600">Amplo estoque de veículos seminovos e usados com garantia. Melhor custo-benefício da região.</p>
+      </div><!-- Serviço 3 -->
+      <div class="bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-2">
+       <div class="text-5xl mb-4">
+        📊
+       </div>
+       <h4 id="site-service-3" class="text-2xl font-bold text-gray-800 mb-3">Financiamento facilitado</h4>
+       <p class="text-gray-600">Parcelas que cabem no seu bolso com entrada facilitada. Aprovação rápida e sem complicações.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Sobre Section -->
+   <section id="sobre" class="py-20 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+       <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Sobre a MT Locações</h3>
+       <p class="text-lg text-gray-600 mb-4">Somos uma empresa especializada em locação e venda de veículos, com anos de experiência no mercado. Nossa missão é oferecer as melhores condições e um atendimento diferenciado para nossos clientes.</p>
+       <p class="text-lg text-gray-600 mb-6">Trabalhamos com transparência, compromisso e dedicação para garantir que você tenha a melhor experiência na escolha do seu veículo.</p>
+       <div class="grid grid-cols-2 gap-6">
+        <div class="text-center bg-white rounded-xl p-6 shadow-lg">
+         <div class="text-3xl font-bold text-indigo-600 mb-2">
+          500+
+         </div>
+         <div class="text-gray-600">
+          Clientes Satisfeitos
+         </div>
+        </div>
+        <div class="text-center bg-white rounded-xl p-6 shadow-lg">
+         <div class="text-3xl font-bold text-indigo-600 mb-2">
+          100+
+         </div>
+         <div class="text-gray-600">
+          Veículos Disponíveis
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="text-center">
+       <div class="text-9xl">
+        🏆
+       </div>
+       <p class="text-xl font-semibold text-gray-700 mt-6">Excelência e Confiança</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contato Section -->
+   <section id="contato" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Entre em Contato</h3>
+      <p class="text-lg text-gray-600">Estamos prontos para atender você!</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+      <div class="text-center bg-indigo-50 rounded-xl p-6 shadow-lg">
+       <div class="text-4xl mb-3">
+        📱
+       </div>
+       <h4 class="font-bold text-gray-800 mb-2">Telefone</h4>
+       <p class="text-gray-600">(00) 0000-0000</p>
+      </div>
+      <div class="text-center bg-indigo-50 rounded-xl p-6 shadow-lg">
+       <div class="text-4xl mb-3">
+        📧
+       </div>
+       <h4 class="font-bold text-gray-800 mb-2">E-mail</h4>
+       <p class="text-gray-600">contato@mtlocacoes.com</p>
+      </div>
+      <div class="text-center bg-indigo-50 rounded-xl p-6 shadow-lg">
+       <div class="text-4xl mb-3">
+        📍
+       </div>
+       <h4 class="font-bold text-gray-800 mb-2">Localização</h4>
+       <p class="text-gray-600">Sua Cidade, Estado</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer Site -->
+   <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+     <p class="text-lg mb-2">© 2024 MT Locações e Vendas de Veículos</p>
+     <p class="text-gray-400 text-sm mb-4">Todos os direitos reservados</p>
+     <p class="text-sm text-gray-400">Desenvolvido por <span class="font-bold text-indigo-400">BillSmokeXV</span></p><a href="https://billsmokexv.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 font-semibold transition-all hover:underline mt-2"> 🌐 Visite meu Portfólio 
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+      </svg></a>
+    </div>
+   </footer>
+  </div><!-- MODAL DE LOGIN -->
+  <div id="modal-login" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8">
+    <div class="text-center mb-6">
+     <div class="text-6xl mb-4">
+      🔐
+     </div>
+     <h2 class="text-2xl font-bold text-gray-800">Área Administrativa</h2>
+     <p class="text-gray-600 mt-2">Acesse o painel de gestão</p>
+    </div>
+    <form id="form-login" class="space-y-4">
+     <div><label for="login-usuario" class="block text-sm font-semibold text-gray-700 mb-2">Usuário</label> <input type="text" id="login-usuario" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+     </div>
+     <div><label for="login-senha" class="block text-sm font-semibold text-gray-700 mb-2">Senha</label> <input type="password" id="login-senha" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+     </div>
+     <div id="login-erro" class="hidden bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg text-sm">
+      Usuário ou senha incorretos!
+     </div>
+     <div class="flex gap-3"><button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg hover:shadow-xl"> Entrar </button> <button type="button" id="btn-fechar-login" class="px-6 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-3 rounded-xl transition-all"> Cancelar </button>
+     </div>
+    </form>
+   </div>
+  </div><!-- PÁGINA DO PAINEL ADMINISTRATIVO -->
+  <div id="pagina-admin" class="hidden min-h-full bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8"><!-- Header Admin -->
+   <div class="bg-white rounded-2xl shadow-xl p-4 md:p-6 mb-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+     <div class="mb-4 md:mb-0">
+      <h1 id="company-title" class="text-xl md:text-3xl font-bold text-indigo-900 mb-1 md:mb-2">MT LOCAÇÕES &amp; VENDAS</h1>
+      <p id="welcome-text" class="text-sm md:text-base text-gray-600">Sistema de Gestão Financeira</p>
+     </div>
+     <div class="flex items-center gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+       <div class="text-center p-2 md:p-3 bg-green-50 rounded-lg">
+        <div class="text-base md:text-2xl font-bold text-green-700" id="total-recebido">
+         R$ 0,00
+        </div>
+        <div class="text-xs text-green-600 mt-1">
+         Recebido
+        </div>
+       </div>
+       <div class="text-center p-2 md:p-3 bg-orange-50 rounded-lg">
+        <div class="text-base md:text-2xl font-bold text-orange-700" id="total-pendente">
+         R$ 0,00
+        </div>
+        <div class="text-xs text-orange-600 mt-1">
+         Pendente
+        </div>
+       </div>
+       <div class="text-center p-2 md:p-3 bg-yellow-50 rounded-lg">
+        <div class="text-base md:text-2xl font-bold text-yellow-700" id="total-caucao">
+         R$ 0,00
+        </div>
+        <div class="text-xs text-yellow-600 mt-1">
+         Calção
+        </div>
+       </div>
+       <div class="text-center p-2 md:p-3 bg-blue-50 rounded-lg">
+        <div class="text-base md:text-2xl font-bold text-blue-700" id="total-contratos">
+         0
+        </div>
+        <div class="text-xs text-blue-600 mt-1">
+         Contratos
+        </div>
+       </div>
+      </div><button id="btn-logout" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-all whitespace-nowrap"> 🚪 Sair </button>
+     </div>
+    </div>
+   </div><!-- Abas de Navegação -->
+   <div class="bg-white rounded-2xl shadow-xl mb-6 overflow-hidden">
+    <div class="flex border-b border-gray-200"><button id="tab-contratos" class="flex-1 px-2 md:px-6 py-3 md:py-4 text-center text-xs md:text-base font-semibold text-indigo-700 border-b-2 border-indigo-700 bg-indigo-50 transition-all"> <span class="hidden md:inline">📋 Contratos Ativos</span> <span class="md:hidden">📋 Ativos</span> </button> <button id="tab-novo" class="flex-1 px-2 md:px-6 py-3 md:py-4 text-center text-xs md:text-base font-semibold text-gray-600 hover:bg-gray-50 transition-all"> <span class="hidden md:inline">➕ Novo Contrato</span> <span class="md:hidden">➕ Novo</span> </button> <button id="tab-historico" class="flex-1 px-2 md:px-6 py-3 md:py-4 text-center text-xs md:text-base font-semibold text-gray-600 hover:bg-gray-50 transition-all"> <span class="hidden md:inline">📊 Histórico</span> <span class="md:hidden">📊 Histórico</span> </button>
+    </div>
+   </div><!-- Conteúdo das Abas -->
+   <div id="content-contratos" class="tab-content">
+    <div class="bg-white rounded-2xl shadow-xl p-6">
+     <h2 class="text-2xl font-bold text-gray-800 mb-6">Contratos Ativos</h2>
+     <div id="contratos-lista" class="space-y-4">
+      <div class="text-center py-12 text-gray-400">
+       <div class="text-6xl mb-4">
+        📄
+       </div>
+       <p class="text-lg">Nenhum contrato cadastrado ainda</p>
+       <p class="text-sm mt-2">Clique em "Novo Contrato" para começar</p>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div id="content-novo" class="tab-content hidden">
+    <div class="bg-white rounded-2xl shadow-xl p-4 md:p-6">
+     <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4 md:mb-6">Novo Contrato</h2>
+     <form id="form-contrato" class="space-y-4 md:space-y-6"><!-- Dados do Cliente -->
+      <div class="bg-blue-50 rounded-xl p-6">
+       <h3 class="text-lg font-bold text-blue-900 mb-4">👤 Dados do Cliente</h3>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="cliente-nome" class="block text-sm font-semibold text-gray-700 mb-2">Nome Completo *</label> <input type="text" id="cliente-nome" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+        <div><label for="cliente-telefone" class="block text-sm font-semibold text-gray-700 mb-2">Telefone *</label> <input type="tel" id="cliente-telefone" required placeholder="(00) 00000-0000" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+        <div class="md:col-span-2"><label for="cliente-endereco" class="block text-sm font-semibold text-gray-700 mb-2">Endereço Completo *</label> <input type="text" id="cliente-endereco" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+       </div>
+      </div><!-- Dados do Veículo -->
+      <div class="bg-purple-50 rounded-xl p-6">
+       <h3 class="text-lg font-bold text-purple-900 mb-4">🚗 Dados do Veículo</h3>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="veiculo-placa" class="block text-sm font-semibold text-gray-700 mb-2">Placa do Veículo *</label> <input type="text" id="veiculo-placa" required placeholder="ABC-1234" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent uppercase">
+        </div>
+        <div><label for="veiculo-modelo" class="block text-sm font-semibold text-gray-700 mb-2">Modelo do Veículo *</label> <input type="text" id="veiculo-modelo" required placeholder="Ex: Honda Civic 2020" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+       </div>
+      </div><!-- Dados do Contrato -->
+      <div class="bg-green-50 rounded-xl p-6">
+       <h3 class="text-lg font-bold text-green-900 mb-4">📝 Dados do Contrato</h3>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="tipo-contrato" class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Contrato *</label> <select id="tipo-contrato" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"> <option value="">Selecione...</option> <option value="aluguel">🔄 Aluguel</option> <option value="venda">💰 Venda</option> </select>
+        </div>
+        <div id="campo-frequencia"><label for="frequencia-pagamento" class="block text-sm font-semibold text-gray-700 mb-2">Frequência de Pagamento *</label> <select id="frequencia-pagamento" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"> <option value="">Selecione...</option> <option value="semanal">📅 Semanal</option> <option value="mensal">📆 Mensal</option> </select>
+        </div>
+        <div><label for="valor-total" id="label-valor-total" class="block text-sm font-semibold text-gray-700 mb-2">Valor Total *</label>
+         <div class="relative"><span id="symbol-total" class="currency-symbol absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 font-semibold">R$</span> <input type="number" id="valor-total" required step="0.01" min="0" class="w-full currency-input px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+         </div>
+        </div>
+        <div id="campo-entrada"><label for="valor-entrada" class="block text-sm font-semibold text-gray-700 mb-2">Valor de Entrada</label>
+         <div class="relative"><span id="symbol-entrada" class="currency-symbol absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 font-semibold">R$</span> <input type="number" id="valor-entrada" step="0.01" min="0" value="0" class="w-full currency-input px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+         </div>
+        </div>
+        <div id="campo-caucao" class="hidden"><label for="valor-caucao" class="block text-sm font-semibold text-gray-700 mb-2">Valor do Calção (Retido)</label>
+         <div class="relative"><span id="symbol-caucao" class="currency-symbol absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 font-semibold">R$</span> <input type="number" id="valor-caucao" step="0.01" min="0" value="0" class="w-full currency-input px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+         </div>
+         <p class="text-xs text-orange-600 mt-1">💡 Este valor será retido e devolvido ao final do contrato</p>
+        </div>
+        <div id="campo-saldo-restante"><label for="saldo-restante-display" class="block text-sm font-semibold text-gray-700 mb-2">💵 Saldo a Financiar</label>
+         <div class="relative">
+          <div class="w-full px-4 py-3 rounded-lg border-2 border-blue-300 bg-blue-50 text-blue-700 font-bold text-lg"><span id="saldo-restante-display">R$ 0,00</span>
+          </div>
+         </div>
+        </div>
+        <div><label for="parcelas-totais" id="label-parcelas" class="block text-sm font-semibold text-gray-700 mb-2">Número de Parcelas *</label> <input type="number" id="parcelas-totais" required min="1" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+        <div><label for="valor-parcela" class="block text-sm font-semibold text-gray-700 mb-2">📊 Valor da Parcela (calculado)</label>
+         <div class="relative">
+          <div class="w-full px-4 py-3 rounded-lg border-2 border-green-300 bg-green-50 text-green-700 font-bold text-lg"><span id="valor-parcela-display">R$ 0,00</span>
+          </div><input type="hidden" id="valor-parcela" required>
+         </div>
+        </div>
+        <div class="md:col-span-2"><label for="observacoes" class="block text-sm font-semibold text-gray-700 mb-2">Observações</label> <textarea id="observacoes" rows="3" placeholder="Informações adicionais sobre o contrato..." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"></textarea>
+        </div>
+       </div>
+      </div>
+      <div class="flex flex-col md:flex-row gap-3 md:gap-4"><button type="submit" id="btn-salvar" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 md:py-4 rounded-xl transition-all shadow-lg hover:shadow-xl text-sm md:text-base"> 💾 Salvar Contrato </button> <button type="button" id="btn-cancelar" class="md:px-8 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-3 md:py-4 rounded-xl transition-all text-sm md:text-base"> Cancelar </button>
+      </div>
+     </form>
+    </div>
+   </div>
+   <div id="content-historico" class="tab-content hidden">
+    <div class="bg-white rounded-2xl shadow-xl p-6">
+     <h2 class="text-2xl font-bold text-gray-800 mb-6">Histórico Completo</h2>
+     <div id="historico-lista" class="space-y-4">
+      <div class="text-center py-12 text-gray-400">
+       <div class="text-6xl mb-4">
+        📊
+       </div>
+       <p class="text-lg">Nenhum contrato no histórico</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Modal de Detalhes do Contrato -->
+  <div id="modal-detalhes" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 md:p-4 z-50">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[95%] md:max-h-[90%] overflow-y-auto">
+    <div class="p-4 md:p-6">
+     <div class="flex justify-between items-center mb-4 md:mb-6">
+      <h2 class="text-lg md:text-2xl font-bold text-gray-800">Detalhes do Contrato</h2><button id="modal-fechar" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">✕</button>
+     </div>
+     <div id="modal-conteudo"></div>
+    </div>
+   </div>
+  </div><!-- Modal de Edição de Cliente -->
+  <div id="modal-editar-cliente" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 md:p-4 z-50">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[95%] md:max-h-[90%] overflow-y-auto">
+    <div class="p-4 md:p-6">
+     <div class="flex justify-between items-center mb-4 md:mb-6">
+      <h2 class="text-lg md:text-2xl font-bold text-gray-800">✏️ Editar Dados do Cliente</h2><button id="modal-editar-fechar" class="text-gray-500 hover:text-gray-700 text-xl md:text-2xl">✕</button>
+     </div>
+     <form id="form-editar-cliente" class="space-y-4">
+      <div class="bg-blue-50 rounded-xl p-4 md:p-6">
+       <h3 class="text-lg font-bold text-blue-900 mb-4">👤 Dados do Cliente</h3>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="edit-cliente-nome" class="block text-sm font-semibold text-gray-700 mb-2">Nome Completo *</label> <input type="text" id="edit-cliente-nome" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+        <div><label for="edit-cliente-telefone" class="block text-sm font-semibold text-gray-700 mb-2">Telefone *</label> <input type="tel" id="edit-cliente-telefone" required placeholder="(00) 00000-0000" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+        <div class="md:col-span-2"><label for="edit-cliente-endereco" class="block text-sm font-semibold text-gray-700 mb-2">Endereço Completo *</label> <input type="text" id="edit-cliente-endereco" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+       </div>
+      </div>
+      <div class="bg-purple-50 rounded-xl p-4 md:p-6">
+       <h3 class="text-lg font-bold text-purple-900 mb-4">🚗 Dados do Veículo</h3>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="edit-veiculo-placa" class="block text-sm font-semibold text-gray-700 mb-2">Placa do Veículo *</label> <input type="text" id="edit-veiculo-placa" required placeholder="ABC-1234" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent uppercase">
+        </div>
+        <div><label for="edit-veiculo-modelo" class="block text-sm font-semibold text-gray-700 mb-2">Modelo do Veículo *</label> <input type="text" id="edit-veiculo-modelo" required placeholder="Ex: Honda Civic 2020" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+        </div>
+       </div>
+      </div>
+      <div class="bg-yellow-50 rounded-xl p-4 md:p-6">
+       <h3 class="text-lg font-bold text-yellow-900 mb-4">📝 Observações</h3>
+       <div><label for="edit-observacoes" class="block text-sm font-semibold text-gray-700 mb-2">Observações</label> <textarea id="edit-observacoes" rows="3" placeholder="Informações adicionais sobre o contrato..." class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent"></textarea>
+       </div>
+      </div>
+      <div class="flex flex-col md:flex-row gap-3 md:gap-4"><button type="submit" id="btn-salvar-edicao" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 md:py-4 rounded-xl transition-all shadow-lg hover:shadow-xl text-sm md:text-base"> 💾 Salvar Alterações </button> <button type="button" id="btn-cancelar-edicao" class="md:px-8 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-3 md:py-4 rounded-xl transition-all text-sm md:text-base"> Cancelar </button>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      company_name: "MT Locações e Vendas de Veículos",
+      company_slogan: "Sua mobilidade é nossa prioridade",
+      service_1: "Aluguel de carros",
+      service_2: "Venda de veículos",
+      service_3: "Financiamento facilitado",
+      admin_username: "admin",
+      admin_password: "senha123",
+      welcome_text: "Sistema de Gestão Financeira",
+      background_color: "#EEF2FF",
+      surface_color: "#FFFFFF",
+      text_color: "#1E293B",
+      primary_action_color: "#4F46E5",
+      secondary_action_color: "#6B7280"
+    };
+
+    let currentContracts = [];
+    let currentView = 'contratos';
+    let isLoggedIn = false;
+
+    const dataHandler = {
+      onDataChanged(data) {
+        currentContracts = data;
+        renderContracts();
+        updateDashboard();
+      }
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('site-company-name').textContent = config.company_name || defaultConfig.company_name;
+      document.getElementById('site-hero-title').textContent = config.company_name || defaultConfig.company_name;
+      document.getElementById('site-slogan').textContent = config.company_slogan || defaultConfig.company_slogan;
+      document.getElementById('site-service-1').textContent = config.service_1 || defaultConfig.service_1;
+      document.getElementById('site-service-2').textContent = config.service_2 || defaultConfig.service_2;
+      document.getElementById('site-service-3').textContent = config.service_3 || defaultConfig.service_3;
+      
+      document.getElementById('company-title').textContent = config.company_name || defaultConfig.company_name;
+      document.getElementById('welcome-text').textContent = config.welcome_text || defaultConfig.welcome_text;
+      
+      const adminPage = document.getElementById('pagina-admin');
+      if (adminPage) {
+        adminPage.style.background = `linear-gradient(to bottom right, ${config.background_color || defaultConfig.background_color}E6, ${config.primary_action_color || defaultConfig.primary_action_color}33)`;
+      }
+    }
+
+    function formatCurrency(value) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return 'N/A';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('pt-BR');
+    }
+
+    function calcularProximaParcela(dataContrato, frequencia) {
+      const hoje = new Date();
+      const inicio = new Date(dataContrato);
+      
+      if (frequencia === 'semanal') {
+        inicio.setDate(inicio.getDate() + 7);
+        while (inicio < hoje) {
+          inicio.setDate(inicio.getDate() + 7);
+        }
+      } else {
+        inicio.setMonth(inicio.getMonth() + 1);
+        while (inicio < hoje) {
+          inicio.setMonth(inicio.getMonth() + 1);
+        }
+      }
+      
+      return inicio.toISOString();
+    }
+
+    function toggleCurrencySymbol(inputId, symbolId) {
+      const input = document.getElementById(inputId);
+      const symbol = document.getElementById(symbolId);
+      
+      if (!input || !symbol) return;
+      
+      input.addEventListener('focus', () => {
+        if (input.value === '0' || input.value === '') {
+          symbol.classList.add('hidden-symbol');
+        }
+      });
+      
+      input.addEventListener('input', () => {
+        if (input.value && input.value !== '0') {
+          symbol.classList.add('hidden-symbol');
+        } else {
+          symbol.classList.remove('hidden-symbol');
+        }
+      });
+      
+      input.addEventListener('blur', () => {
+        symbol.classList.remove('hidden-symbol');
+      });
+    }
+
+    function calcularFinanciamento() {
+      const valorTotal = parseFloat(document.getElementById('valor-total').value) || 0;
+      const valorEntrada = parseFloat(document.getElementById('valor-entrada').value) || 0;
+      const valorCaucao = parseFloat(document.getElementById('valor-caucao').value) || 0;
+      const parcelasTotais = parseInt(document.getElementById('parcelas-totais').value) || 0;
+      const tipoContrato = document.getElementById('tipo-contrato').value;
+      
+      let saldoRestante = 0;
+      let valorParcela = 0;
+      
+      if (tipoContrato === 'venda') {
+        saldoRestante = valorTotal - valorEntrada;
+        saldoRestante = Math.max(0, saldoRestante);
+        document.getElementById('saldo-restante-display').textContent = formatCurrency(saldoRestante);
+        
+        if (parcelasTotais > 0 && saldoRestante > 0) {
+          valorParcela = saldoRestante / parcelasTotais;
+        }
+      } else if (tipoContrato === 'aluguel') {
+        valorParcela = valorTotal;
+        saldoRestante = valorTotal * parcelasTotais;
+        document.getElementById('saldo-restante-display').textContent = formatCurrency(saldoRestante);
+      }
+      
+      if (valorParcela > 0) {
+        document.getElementById('valor-parcela-display').textContent = formatCurrency(valorParcela);
+        document.getElementById('valor-parcela').value = valorParcela.toFixed(2);
+      } else {
+        document.getElementById('valor-parcela-display').textContent = 'R$ 0,00';
+        document.getElementById('valor-parcela').value = '0';
+      }
+    }
+
+    function updateDashboard() {
+      const totalRecebido = currentContracts.reduce((sum, c) => sum + (c.saldo_recebido || 0), 0);
+      const totalPendente = currentContracts.reduce((sum, c) => sum + (c.saldo_restante || 0), 0);
+      const totalCaucao = currentContracts.filter(c => c.status === 'ativo' && c.tipo_contrato === 'aluguel').reduce((sum, c) => sum + (c.valor_caucao || 0), 0);
+      const ativos = currentContracts.filter(c => c.status === 'ativo').length;
+      
+      document.getElementById('total-recebido').textContent = formatCurrency(totalRecebido);
+      document.getElementById('total-pendente').textContent = formatCurrency(totalPendente);
+      document.getElementById('total-caucao').textContent = formatCurrency(totalCaucao);
+      document.getElementById('total-contratos').textContent = ativos;
+    }
+
+    function calcularStatusAtraso(contrato) {
+      if (contrato.tipo_contrato !== 'aluguel' || contrato.status !== 'ativo') {
+        return { nivel: 'normal', horasAtraso: 0 };
+      }
+      
+      const agora = new Date();
+      const proximaParcela = new Date(contrato.proxima_parcela);
+      const diferencaMs = agora - proximaParcela;
+      const horasAtraso = Math.floor(diferencaMs / (1000 * 60 * 60));
+      
+      if (horasAtraso < 0) {
+        return { nivel: 'normal', horasAtraso: 0 };
+      } else if (horasAtraso < 48) {
+        return { nivel: 'alerta', horasAtraso };
+      } else {
+        return { nivel: 'critico', horasAtraso };
+      }
+    }
+
+    function renderContracts() {
+      const container = document.getElementById('contratos-lista');
+      const ativos = currentContracts.filter(c => c.status === 'ativo');
+      
+      if (ativos.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <div class="text-6xl mb-4">📄</div>
+            <p class="text-lg">Nenhum contrato ativo</p>
+            <p class="text-sm mt-2">Clique em "Novo Contrato" para começar</p>
+          </div>
+        `;
+        return;
+      }
+      
+      // Ordenar: críticos primeiro, depois alertas, depois normais
+      const contratosOrdenados = ativos.sort((a, b) => {
+        const statusA = calcularStatusAtraso(a);
+        const statusB = calcularStatusAtraso(b);
+        
+        const prioridadeA = statusA.nivel === 'critico' ? 0 : statusA.nivel === 'alerta' ? 1 : 2;
+        const prioridadeB = statusB.nivel === 'critico' ? 0 : statusB.nivel === 'alerta' ? 1 : 2;
+        
+        return prioridadeA - prioridadeB;
+      });
+      
+      container.innerHTML = contratosOrdenados.map(contrato => {
+        const progresso = ((contrato.parcelas_pagas || 0) / contrato.parcelas_totais) * 100;
+        const tipoIcon = contrato.tipo_contrato === 'aluguel' ? '🔄' : '💰';
+        const freqLabel = contrato.frequencia_pagamento === 'semanal' ? 'Semanal' : 'Mensal';
+        const statusAtraso = calcularStatusAtraso(contrato);
+        
+        let alertaHtml = '';
+        let borderClass = 'border-gray-200';
+        let bgClass = '';
+        
+        if (statusAtraso.nivel === 'critico') {
+          borderClass = 'border-red-500 border-2';
+          bgClass = 'bg-red-50';
+          alertaHtml = `
+            <div class="bg-red-100 border-l-4 border-red-600 p-3 mb-3 rounded">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">🚨</span>
+                <div class="flex-1">
+                  <p class="font-bold text-red-900">BLOQUEIO NECESSÁRIO - ${statusAtraso.horasAtraso}h de atraso</p>
+                  <p class="text-sm text-red-800">Pagamento vencido há mais de 48 horas. Ação imediata necessária!</p>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (statusAtraso.nivel === 'alerta') {
+          borderClass = 'border-orange-500 border-2';
+          bgClass = 'bg-orange-50';
+          alertaHtml = `
+            <div class="bg-orange-100 border-l-4 border-orange-600 p-3 mb-3 rounded">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">⚠️</span>
+                <div class="flex-1">
+                  <p class="font-bold text-orange-900">PAGAMENTO ATRASADO - ${statusAtraso.horasAtraso}h</p>
+                  <p class="text-sm text-orange-800">Entre em contato com o cliente urgentemente!</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        
+        return `
+          <div class="border ${borderClass} ${bgClass} rounded-xl p-4 md:p-6 hover:shadow-lg transition-all cursor-pointer" onclick="abrirDetalhes('${contrato.__backendId}')">
+            ${alertaHtml}
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 md:mb-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-2">
+                  <span class="text-xl md:text-2xl">${tipoIcon}</span>
+                  <h3 class="text-lg md:text-xl font-bold text-gray-800">${contrato.cliente_nome}</h3>
+                  ${statusAtraso.nivel === 'critico' ? '<span class="bg-red-600 text-white px-2 py-1 rounded text-xs font-bold ml-2">🚨 BLOQUEIO</span>' : ''}
+                  ${statusAtraso.nivel === 'alerta' ? '<span class="bg-orange-600 text-white px-2 py-1 rounded text-xs font-bold ml-2">⚠️ ATRASO</span>' : ''}
+                </div>
+                <div class="space-y-1 text-xs md:text-sm text-gray-600">
+                  <p>🚗 ${contrato.veiculo_modelo} - ${contrato.veiculo_placa}</p>
+                  <p>📱 ${contrato.cliente_telefone}</p>
+                  <p>📅 ${freqLabel} - ${formatDate(contrato.proxima_parcela)}</p>
+                </div>
+              </div>
+              <div class="mt-3 md:mt-0 flex md:flex-col justify-between md:text-right">
+                <div>
+                  <div class="text-lg md:text-2xl font-bold text-green-600 mb-1">${formatCurrency(contrato.saldo_recebido)}</div>
+                  <div class="text-xs md:text-sm text-gray-500">Recebido</div>
+                </div>
+                <div class="md:mt-2">
+                  <div class="text-lg md:text-lg font-semibold text-orange-600">${formatCurrency(contrato.saldo_restante)}</div>
+                  <div class="text-xs md:text-sm text-gray-500">Restante</div>
+                </div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <div class="flex justify-between text-xs md:text-sm text-gray-600 mb-1">
+                <span>Parcelas: ${contrato.parcelas_pagas || 0} / ${contrato.parcelas_totais}</span>
+                <span>${progresso.toFixed(0)}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-green-500 h-2 rounded-full transition-all" style="width: ${progresso}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      const historicoContainer = document.getElementById('historico-lista');
+      const todos = currentContracts;
+      
+      if (todos.length === 0) {
+        historicoContainer.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <div class="text-6xl mb-4">📊</div>
+            <p class="text-lg">Nenhum contrato no histórico</p>
+          </div>
+        `;
+        return;
+      }
+      
+      historicoContainer.innerHTML = todos.map(contrato => {
+        const tipoIcon = contrato.tipo_contrato === 'aluguel' ? '🔄' : '💰';
+        const statusBadge = contrato.status === 'ativo' 
+          ? '<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">✓ Ativo</span>'
+          : '<span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-semibold">✓ Concluído</span>';
+        
+        return `
+          <div class="border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-all cursor-pointer" onclick="abrirDetalhes('${contrato.__backendId}')">
+            <div class="flex justify-between items-start mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${tipoIcon}</span>
+                <h3 class="text-xl font-bold text-gray-800">${contrato.cliente_nome}</h3>
+              </div>
+              ${statusBadge}
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+              <div>
+                <p class="text-gray-500">Veículo</p>
+                <p class="font-semibold">${contrato.veiculo_placa}</p>
+              </div>
+              <div>
+                <p class="text-gray-500">Recebido</p>
+                <p class="font-semibold text-green-600">${formatCurrency(contrato.saldo_recebido)}</p>
+              </div>
+              <div>
+                <p class="text-gray-500">Restante</p>
+                <p class="font-semibold text-orange-600">${formatCurrency(contrato.saldo_restante)}</p>
+              </div>
+              <div>
+                <p class="text-gray-500">Parcelas</p>
+                <p class="font-semibold">${contrato.parcelas_pagas || 0} / ${contrato.parcelas_totais}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function abrirDetalhes(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const modal = document.getElementById('modal-detalhes');
+      const conteudo = document.getElementById('modal-conteudo');
+      
+      const tipoIcon = contrato.tipo_contrato === 'aluguel' ? '🔄' : '💰';
+      const freqLabel = contrato.frequencia_pagamento === 'semanal' ? 'Semanal' : 'Mensal';
+      const progresso = ((contrato.parcelas_pagas || 0) / contrato.parcelas_totais) * 100;
+      
+      conteudo.innerHTML = `
+        <div class="space-y-4 md:space-y-6">
+          <div class="bg-indigo-50 rounded-xl p-4 md:p-6">
+            <div class="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+              <span class="text-2xl md:text-4xl">${tipoIcon}</span>
+              <div>
+                <h3 class="text-lg md:text-2xl font-bold text-gray-800">${contrato.cliente_nome}</h3>
+                <p class="text-xs md:text-base text-gray-600">${contrato.tipo_contrato === 'aluguel' ? 'Contrato de Aluguel' : 'Contrato de Venda'} - ${freqLabel}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+            <div class="bg-blue-50 rounded-xl p-3 md:p-4">
+              <h4 class="font-bold text-blue-900 mb-2 md:mb-3 text-sm md:text-base">👤 Dados do Cliente</h4>
+              <div class="space-y-1 md:space-y-2 text-xs md:text-sm">
+                <p><span class="font-semibold">Nome:</span> ${contrato.cliente_nome}</p>
+                <p><span class="font-semibold">Telefone:</span> ${contrato.cliente_telefone}</p>
+                <p><span class="font-semibold">Endereço:</span> ${contrato.cliente_endereco}</p>
+              </div>
+            </div>
+
+            <div class="bg-purple-50 rounded-xl p-3 md:p-4">
+              <h4 class="font-bold text-purple-900 mb-2 md:mb-3 text-sm md:text-base">🚗 Dados do Veículo</h4>
+              <div class="space-y-1 md:space-y-2 text-xs md:text-sm">
+                <p><span class="font-semibold">Placa:</span> ${contrato.veiculo_placa}</p>
+                <p><span class="font-semibold">Modelo:</span> ${contrato.veiculo_modelo}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-green-50 rounded-xl p-3 md:p-4">
+            <h4 class="font-bold text-green-900 mb-2 md:mb-3 text-sm md:text-base">💰 Informações Financeiras</h4>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4 text-xs md:text-sm">
+              <div>
+                <p class="text-gray-600">Valor Total</p>
+                <p class="text-sm md:text-lg font-bold text-gray-800">${formatCurrency(contrato.valor_total)}</p>
+              </div>
+              ${contrato.tipo_contrato === 'venda' ? `
+              <div>
+                <p class="text-gray-600">Entrada</p>
+                <p class="text-sm md:text-lg font-bold text-gray-800">${formatCurrency(contrato.valor_entrada || 0)}</p>
+              </div>
+              ` : `
+              <div>
+                <p class="text-gray-600">Calção ${contrato.caucao_devolvido ? '✓' : '🔒'}</p>
+                <p class="text-sm md:text-lg font-bold ${contrato.caucao_devolvido ? 'text-green-600' : 'text-yellow-700'}">${formatCurrency(contrato.valor_caucao || 0)}</p>
+                <p class="text-xs ${contrato.caucao_devolvido ? 'text-green-600' : 'text-yellow-600'}">${contrato.caucao_devolvido ? 'Devolvido' : 'Retido'}</p>
+              </div>
+              `}
+              <div>
+                <p class="text-gray-600">Valor Parcela</p>
+                <p class="text-sm md:text-lg font-bold text-gray-800">${formatCurrency(contrato.valor_parcela)}</p>
+              </div>
+              <div>
+                <p class="text-gray-600">Parcelas</p>
+                <p class="text-sm md:text-lg font-bold text-gray-800">${contrato.parcelas_pagas || 0} / ${contrato.parcelas_totais}</p>
+              </div>
+            </div>
+            <div class="mt-3 md:mt-4">
+              <div class="flex justify-between text-xs md:text-sm mb-2">
+                <span class="text-gray-600">Progresso do Pagamento</span>
+                <span class="font-semibold">${progresso.toFixed(0)}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2 md:h-3">
+                <div class="bg-green-500 h-2 md:h-3 rounded-full transition-all" style="width: ${progresso}%"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 md:gap-4 mt-3 md:mt-4">
+              <div class="bg-white rounded-lg p-2 md:p-3">
+                <p class="text-gray-600 text-xs md:text-sm">Total Recebido</p>
+                <p class="text-lg md:text-2xl font-bold text-green-600">${formatCurrency(contrato.saldo_recebido)}</p>
+              </div>
+              <div class="bg-white rounded-lg p-2 md:p-3">
+                <p class="text-gray-600 text-xs md:text-sm">Saldo Restante</p>
+                <p class="text-lg md:text-2xl font-bold text-orange-600">${formatCurrency(contrato.saldo_restante)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-gray-50 rounded-xl p-4">
+            <h4 class="font-bold text-gray-900 mb-3">📅 Datas</h4>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <p class="text-gray-600">Data do Contrato</p>
+                <p class="font-semibold">${formatDate(contrato.data_contrato)}</p>
+              </div>
+              <div>
+                <p class="text-gray-600">Próxima Parcela</p>
+                <p class="font-semibold">${formatDate(contrato.proxima_parcela)}</p>
+              </div>
+            </div>
+          </div>
+
+          ${contrato.observacoes ? `
+            <div class="bg-yellow-50 rounded-xl p-4">
+              <h4 class="font-bold text-yellow-900 mb-2">📝 Observações</h4>
+              <p class="text-sm text-gray-700">${contrato.observacoes}</p>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-col md:flex-row gap-2 md:gap-3">
+            <button onclick="editarCliente('${contrato.__backendId}')" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 md:py-3 rounded-xl transition-all text-sm md:text-base">
+              ✏️ Editar Cliente
+            </button>
+            <button onclick="registrarPagamento('${contrato.__backendId}')" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 md:py-3 rounded-xl transition-all text-sm md:text-base">
+              ✓ Registrar Pagamento
+            </button>
+            ${contrato.status === 'ativo' && contrato.tipo_contrato === 'aluguel' && contrato.valor_caucao > 0 && !contrato.caucao_devolvido ? `
+              <button onclick="devolverCaucao('${contrato.__backendId}')" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 md:py-3 rounded-xl transition-all text-sm md:text-base">
+                💰 Devolver Calção
+              </button>
+            ` : ''}
+            ${contrato.status === 'ativo' ? `
+              <button onclick="finalizarContrato('${contrato.__backendId}')" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 md:py-3 rounded-xl transition-all text-sm md:text-base">
+                🏁 Finalizar
+              </button>
+            ` : ''}
+            <button onclick="excluirContrato('${contrato.__backendId}')" class="md:px-6 bg-red-600 hover:bg-red-700 text-white font-bold py-2 md:py-3 rounded-xl transition-all text-sm md:text-base">
+              🗑️ Excluir
+            </button>
+          </div>
+        </div>
+      `;
+      
+      modal.classList.remove('hidden');
+    }
+
+    async function registrarPagamento(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      if (contrato.parcelas_pagas >= contrato.parcelas_totais) {
+        mostrarNotificacao('Todas as parcelas já foram pagas!', 'info');
+        return;
+      }
+      
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Processando...';
+      
+      const novasParcelas = (contrato.parcelas_pagas || 0) + 1;
+      const novoRecebido = contrato.saldo_recebido + contrato.valor_parcela;
+      const novoRestante = contrato.saldo_restante - contrato.valor_parcela;
+      const proximaParcela = calcularProximaParcela(contrato.proxima_parcela, contrato.frequencia_pagamento);
+      
+      const contratoAtualizado = {
+        ...contrato,
+        parcelas_pagas: novasParcelas,
+        saldo_recebido: novoRecebido,
+        saldo_restante: Math.max(0, novoRestante),
+        proxima_parcela: proximaParcela,
+        status: novasParcelas >= contrato.parcelas_totais ? 'concluido' : 'ativo'
+      };
+      
+      const result = await window.dataSdk.update(contratoAtualizado);
+      
+      if (result.isOk) {
+        mostrarNotificacao('Pagamento registrado com sucesso!', 'success');
+        document.getElementById('modal-detalhes').classList.add('hidden');
+      } else {
+        mostrarNotificacao('Erro ao registrar pagamento. Tente novamente.', 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '✓ Registrar Pagamento';
+    }
+
+    async function devolverCaucao(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const confirmDiv = document.createElement('div');
+      confirmDiv.className = 'bg-yellow-50 border-2 border-yellow-500 rounded-lg p-4 mb-4';
+      confirmDiv.innerHTML = `
+        <p class="text-yellow-800 font-semibold mb-3">💰 Confirmar devolução do calção de ${formatCurrency(contrato.valor_caucao)}?</p>
+        <div class="flex gap-2">
+          <button onclick="confirmarDevolucaoCaucao('${backendId}')" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 rounded-lg">
+            Sim, Devolver
+          </button>
+          <button onclick="this.closest('div').remove()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 rounded-lg">
+            Cancelar
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('modal-conteudo').prepend(confirmDiv);
+    }
+
+    async function confirmarDevolucaoCaucao(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const contratoAtualizado = {
+        ...contrato,
+        caucao_devolvido: true
+      };
+      
+      const result = await window.dataSdk.update(contratoAtualizado);
+      
+      if (result.isOk) {
+        mostrarNotificacao('Calção devolvido com sucesso!', 'success');
+        document.getElementById('modal-detalhes').classList.add('hidden');
+      } else {
+        mostrarNotificacao('Erro ao devolver calção. Tente novamente.', 'error');
+      }
+    }
+
+    async function finalizarContrato(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const confirmDiv = document.createElement('div');
+      confirmDiv.className = 'bg-yellow-50 border-2 border-yellow-500 rounded-lg p-4 mb-4';
+      confirmDiv.innerHTML = `
+        <p class="text-yellow-800 font-semibold mb-3">Tem certeza que deseja finalizar este contrato?</p>
+        <div class="flex gap-2">
+          <button onclick="confirmarFinalizacao('${backendId}')" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 rounded-lg">
+            Sim, Finalizar
+          </button>
+          <button onclick="this.closest('div').remove()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 rounded-lg">
+            Cancelar
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('modal-conteudo').prepend(confirmDiv);
+    }
+
+    async function confirmarFinalizacao(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const valorRestante = contrato.saldo_restante;
+      const parcelasRestantes = contrato.parcelas_totais - (contrato.parcelas_pagas || 0);
+      
+      const contratoAtualizado = {
+        ...contrato,
+        status: 'concluido',
+        saldo_restante: 0,
+        saldo_recebido: contrato.saldo_recebido + valorRestante,
+        parcelas_pagas: contrato.parcelas_totais
+      };
+      
+      const result = await window.dataSdk.update(contratoAtualizado);
+      
+      if (result.isOk) {
+        mostrarNotificacao('Contrato finalizado com sucesso!', 'success');
+        document.getElementById('modal-detalhes').classList.add('hidden');
+      } else {
+        mostrarNotificacao('Erro ao finalizar contrato. Tente novamente.', 'error');
+      }
+    }
+
+    async function excluirContrato(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const confirmDiv = document.createElement('div');
+      confirmDiv.className = 'bg-red-50 border-2 border-red-500 rounded-lg p-4 mb-4';
+      confirmDiv.innerHTML = `
+        <p class="text-red-800 font-semibold mb-3">⚠️ Tem certeza que deseja excluir este contrato? Esta ação não pode ser desfeita!</p>
+        <div class="flex gap-2">
+          <button onclick="confirmarExclusao('${backendId}')" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg">
+            Sim, Excluir
+          </button>
+          <button onclick="this.closest('div').remove()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-bold py-2 rounded-lg">
+            Cancelar
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('modal-conteudo').prepend(confirmDiv);
+    }
+
+    async function confirmarExclusao(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const result = await window.dataSdk.delete(contrato);
+      
+      if (result.isOk) {
+        mostrarNotificacao('Contrato excluído com sucesso!', 'success');
+        document.getElementById('modal-detalhes').classList.add('hidden');
+      } else {
+        mostrarNotificacao('Erro ao excluir contrato. Tente novamente.', 'error');
+      }
+    }
+
+    function mostrarNotificacao(mensagem, tipo) {
+      const cores = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        info: 'bg-blue-500'
+      };
+      
+      const notif = document.createElement('div');
+      notif.className = `fixed top-4 right-4 ${cores[tipo]} text-white px-6 py-4 rounded-lg shadow-2xl z-50`;
+      notif.textContent = mensagem;
+      document.body.appendChild(notif);
+      
+      setTimeout(() => {
+        notif.remove();
+      }, 3000);
+    }
+
+    document.getElementById('btn-login-nav').addEventListener('click', () => {
+      document.getElementById('modal-login').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-login-mobile').addEventListener('click', () => {
+      document.getElementById('modal-login').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-fechar-login').addEventListener('click', () => {
+      document.getElementById('modal-login').classList.add('hidden');
+      document.getElementById('login-erro').classList.add('hidden');
+    });
+
+    document.getElementById('form-login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const usuario = document.getElementById('login-usuario').value;
+      const senha = document.getElementById('login-senha').value;
+      
+      const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+      const adminUser = config.admin_username || defaultConfig.admin_username;
+      const adminPass = config.admin_password || defaultConfig.admin_password;
+      
+      if (usuario === adminUser && senha === adminPass) {
+        isLoggedIn = true;
+        document.getElementById('pagina-site').classList.add('hidden');
+        document.getElementById('pagina-admin').classList.remove('hidden');
+        document.getElementById('modal-login').classList.add('hidden');
+        document.getElementById('form-login').reset();
+        document.getElementById('login-erro').classList.add('hidden');
+      } else {
+        document.getElementById('login-erro').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      isLoggedIn = false;
+      document.getElementById('pagina-admin').classList.add('hidden');
+      document.getElementById('pagina-site').classList.remove('hidden');
+    });
+
+    document.getElementById('tab-contratos').addEventListener('click', () => {
+      currentView = 'contratos';
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('content-contratos').classList.remove('hidden');
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        btn.classList.remove('text-indigo-700', 'border-b-2', 'border-indigo-700', 'bg-indigo-50');
+        btn.classList.add('text-gray-600');
+      });
+      document.getElementById('tab-contratos').classList.add('text-indigo-700', 'border-b-2', 'border-indigo-700', 'bg-indigo-50');
+    });
+
+    document.getElementById('tab-novo').addEventListener('click', () => {
+      currentView = 'novo';
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('content-novo').classList.remove('hidden');
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        btn.classList.remove('text-indigo-700', 'border-b-2', 'border-indigo-700', 'bg-indigo-50');
+        btn.classList.add('text-gray-600');
+      });
+      document.getElementById('tab-novo').classList.add('text-indigo-700', 'border-b-2', 'border-indigo-700', 'bg-indigo-50');
+    });
+
+    document.getElementById('tab-historico').addEventListener('click', () => {
+      currentView = 'historico';
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('content-historico').classList.remove('hidden');
+      document.querySelectorAll('[id^="tab-"]').forEach(btn => {
+        btn.classList.remove('text-indigo-700', 'border-b-2', 'border-indigo-700', 'bg-indigo-50');
+        btn.classList.add('text-gray-600');
+      });
+      document.getElementById('tab-historico').classList.add('text-indigo-700', 'border-b-2', 'border-indigo-700', 'bg-indigo-50');
+    });
+
+    document.getElementById('btn-cancelar').addEventListener('click', () => {
+      document.getElementById('form-contrato').reset();
+      document.getElementById('saldo-restante-display').textContent = 'R$ 0,00';
+      document.getElementById('valor-parcela-display').textContent = 'R$ 0,00';
+      document.getElementById('tab-contratos').click();
+    });
+
+    document.getElementById('modal-fechar').addEventListener('click', () => {
+      document.getElementById('modal-detalhes').classList.add('hidden');
+    });
+
+    document.getElementById('modal-detalhes').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-detalhes') {
+        document.getElementById('modal-detalhes').classList.add('hidden');
+      }
+    });
+
+    // Event listeners para o modal de edição
+    document.getElementById('modal-editar-fechar').addEventListener('click', () => {
+      document.getElementById('modal-editar-cliente').classList.add('hidden');
+    });
+
+    document.getElementById('btn-cancelar-edicao').addEventListener('click', () => {
+      document.getElementById('modal-editar-cliente').classList.add('hidden');
+    });
+
+    document.getElementById('modal-editar-cliente').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-editar-cliente') {
+        document.getElementById('modal-editar-cliente').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('form-editar-cliente').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contratoId = e.target.dataset.contratoId;
+      if (contratoId) {
+        salvarEdicaoCliente(contratoId);
+      }
+    });
+
+    document.getElementById('tipo-contrato').addEventListener('change', (e) => {
+      const campoEntrada = document.getElementById('campo-entrada');
+      const campoCaucao = document.getElementById('campo-caucao');
+      const campoSaldoRestante = document.getElementById('campo-saldo-restante');
+      const campoFrequencia = document.getElementById('campo-frequencia');
+      const labelValorTotal = document.getElementById('label-valor-total');
+      const labelParcelas = document.getElementById('label-parcelas');
+      const frequenciaPagamento = document.getElementById('frequencia-pagamento');
+      
+      if (e.target.value === 'aluguel') {
+        campoEntrada.classList.add('hidden');
+        campoCaucao.classList.remove('hidden');
+        campoSaldoRestante.classList.add('hidden');
+        campoFrequencia.classList.add('hidden');
+        labelValorTotal.textContent = 'Valor Semanal *';
+        labelParcelas.textContent = 'Número de Semanas *';
+        document.getElementById('valor-entrada').value = '0';
+        frequenciaPagamento.value = 'semanal';
+      } else if (e.target.value === 'venda') {
+        campoEntrada.classList.remove('hidden');
+        campoCaucao.classList.add('hidden');
+        campoSaldoRestante.classList.remove('hidden');
+        campoFrequencia.classList.remove('hidden');
+        labelValorTotal.textContent = 'Valor Total *';
+        labelParcelas.textContent = 'Número de Parcelas *';
+        document.getElementById('valor-caucao').value = '0';
+      } else {
+        campoEntrada.classList.remove('hidden');
+        campoCaucao.classList.add('hidden');
+        campoSaldoRestante.classList.remove('hidden');
+        campoFrequencia.classList.remove('hidden');
+        labelValorTotal.textContent = 'Valor Total *';
+        labelParcelas.textContent = 'Número de Parcelas *';
+      }
+      
+      calcularFinanciamento();
+    });
+
+    toggleCurrencySymbol('valor-total', 'symbol-total');
+    toggleCurrencySymbol('valor-entrada', 'symbol-entrada');
+    toggleCurrencySymbol('valor-caucao', 'symbol-caucao');
+
+    document.getElementById('valor-total').addEventListener('input', calcularFinanciamento);
+    document.getElementById('valor-entrada').addEventListener('input', calcularFinanciamento);
+    document.getElementById('valor-caucao').addEventListener('input', calcularFinanciamento);
+    document.getElementById('parcelas-totais').addEventListener('input', calcularFinanciamento);
+
+    document.getElementById('form-contrato').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (currentContracts.length >= 999) {
+        mostrarNotificacao('Limite máximo de 999 contratos atingido!', 'error');
+        return;
+      }
+      
+      const btn = document.getElementById('btn-salvar');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      
+      const valorTotal = parseFloat(document.getElementById('valor-total').value) || 0;
+      const valorEntrada = parseFloat(document.getElementById('valor-entrada').value) || 0;
+      const valorCaucao = parseFloat(document.getElementById('valor-caucao').value) || 0;
+      const valorParcela = parseFloat(document.getElementById('valor-parcela').value) || 0;
+      const parcelasTotais = parseInt(document.getElementById('parcelas-totais').value) || 0;
+      const tipoContrato = document.getElementById('tipo-contrato').value;
+      
+      const saldoRestante = tipoContrato === 'venda' ? valorTotal - valorEntrada : valorTotal * parcelasTotais;
+      const valorTotalContrato = tipoContrato === 'aluguel' ? valorTotal * parcelasTotais : valorTotal;
+      const dataContrato = new Date().toISOString();
+      const proximaParcela = calcularProximaParcela(dataContrato, document.getElementById('frequencia-pagamento').value);
+      
+      const novoContrato = {
+        cliente_nome: document.getElementById('cliente-nome').value,
+        cliente_telefone: document.getElementById('cliente-telefone').value,
+        cliente_endereco: document.getElementById('cliente-endereco').value,
+        veiculo_placa: document.getElementById('veiculo-placa').value.toUpperCase(),
+        veiculo_modelo: document.getElementById('veiculo-modelo').value,
+        tipo_contrato: tipoContrato,
+        frequencia_pagamento: tipoContrato === 'aluguel' ? 'semanal' : document.getElementById('frequencia-pagamento').value,
+        valor_total: valorTotalContrato,
+        valor_entrada: tipoContrato === 'venda' ? valorEntrada : 0,
+        valor_caucao: tipoContrato === 'aluguel' ? valorCaucao : 0,
+        caucao_devolvido: false,
+        valor_parcela: valorParcela,
+        parcelas_totais: parcelasTotais,
+        parcelas_pagas: 0,
+        saldo_recebido: tipoContrato === 'venda' ? valorEntrada : 0,
+        saldo_restante: saldoRestante,
+        data_contrato: dataContrato,
+        proxima_parcela: proximaParcela,
+        status: 'ativo',
+        observacoes: document.getElementById('observacoes').value
+      };
+      
+      const result = await window.dataSdk.create(novoContrato);
+      
+      if (result.isOk) {
+        mostrarNotificacao('Contrato cadastrado com sucesso!', 'success');
+        document.getElementById('form-contrato').reset();
+        document.getElementById('saldo-restante-display').textContent = 'R$ 0,00';
+        document.getElementById('valor-parcela-display').textContent = 'R$ 0,00';
+        document.getElementById('tab-contratos').click();
+      } else {
+        mostrarNotificacao('Erro ao cadastrar contrato. Tente novamente.', 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '💾 Salvar Contrato';
+    });
+
+    function editarCliente(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      // Preencher os campos do formulário de edição
+      document.getElementById('edit-cliente-nome').value = contrato.cliente_nome;
+      document.getElementById('edit-cliente-telefone').value = contrato.cliente_telefone;
+      document.getElementById('edit-cliente-endereco').value = contrato.cliente_endereco;
+      document.getElementById('edit-veiculo-placa').value = contrato.veiculo_placa;
+      document.getElementById('edit-veiculo-modelo').value = contrato.veiculo_modelo;
+      document.getElementById('edit-observacoes').value = contrato.observacoes || '';
+      
+      // Armazenar o ID do contrato sendo editado
+      document.getElementById('form-editar-cliente').dataset.contratoId = backendId;
+      
+      // Mostrar o modal de edição
+      document.getElementById('modal-editar-cliente').classList.remove('hidden');
+    }
+
+    async function salvarEdicaoCliente(backendId) {
+      const contrato = currentContracts.find(c => c.__backendId === backendId);
+      if (!contrato) return;
+      
+      const btn = document.getElementById('btn-salvar-edicao');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+      
+      const contratoAtualizado = {
+        ...contrato,
+        cliente_nome: document.getElementById('edit-cliente-nome').value,
+        cliente_telefone: document.getElementById('edit-cliente-telefone').value,
+        cliente_endereco: document.getElementById('edit-cliente-endereco').value,
+        veiculo_placa: document.getElementById('edit-veiculo-placa').value.toUpperCase(),
+        veiculo_modelo: document.getElementById('edit-veiculo-modelo').value,
+        observacoes: document.getElementById('edit-observacoes').value
+      };
+      
+      const result = await window.dataSdk.update(contratoAtualizado);
+      
+      if (result.isOk) {
+        mostrarNotificacao('Dados do cliente atualizados com sucesso!', 'success');
+        document.getElementById('modal-editar-cliente').classList.add('hidden');
+        document.getElementById('modal-detalhes').classList.add('hidden');
+      } else {
+        mostrarNotificacao('Erro ao atualizar dados do cliente. Tente novamente.', 'error');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '💾 Salvar Alterações';
+    }
+
+    window.abrirDetalhes = abrirDetalhes;
+    window.editarCliente = editarCliente;
+    window.registrarPagamento = registrarPagamento;
+    window.devolverCaucao = devolverCaucao;
+    window.confirmarDevolucaoCaucao = confirmarDevolucaoCaucao;
+    window.finalizarContrato = finalizarContrato;
+    window.confirmarFinalizacao = confirmarFinalizacao;
+    window.excluirContrato = excluirContrato;
+    window.confirmarExclusao = confirmarExclusao;
+
+    (async function init() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error('Erro ao inicializar Data SDK');
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => {
+                  config.secondary_action_color = value;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["company_name", config.company_name || defaultConfig.company_name],
+            ["company_slogan", config.company_slogan || defaultConfig.company_slogan],
+            ["service_1", config.service_1 || defaultConfig.service_1],
+            ["service_2", config.service_2 || defaultConfig.service_2],
+            ["service_3", config.service_3 || defaultConfig.service_3],
+            ["admin_username", config.admin_username || defaultConfig.admin_username],
+            ["admin_password", config.admin_password || defaultConfig.admin_password],
+            ["welcome_text", config.welcome_text || defaultConfig.welcome_text]
+          ])
+        });
+      }
+
+      await onConfigChange(defaultConfig);
+    })();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99e682ef75f22d34',t:'MTc2MzEyMzMzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
